@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>QA AutoTest | Профессиональная автоматизация тестирования</title>
+    <!-- Google Fonts & Simple CSS Reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c12;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1e2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b4b6e;
+            border-radius: 10px;
+        }
+
+        /* градиентные и анимации */
+        .gradient-bg {
+            background: radial-gradient(circle at 10% 20%, rgba(30, 45, 80, 0.4), transparent 70%);
+        }
+
+        /* контейнер */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(105deg, #2d6a4f, #1b4d3e);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #3b82f6;
+            color: #3b82f6;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #3b82f620;
+            transform: translateY(-2px);
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #358f6a, #1f6348);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(45, 106, 79, 0.4);
+        }
+
+        /* header */
+        .header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(8px);
+            background: rgba(10, 12, 18, 0.7);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5f3fc, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #cbd5e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        /* hero */
+        .hero {
+            padding: 80px 0 100px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1 1 500px;
+        }
+
+        .hero-badge {
+            background: rgba(59,130,246,0.15);
+            padding: 6px 14px;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #93c5fd;
+            margin-bottom: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #ffffff, #94a3f8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #b9c7dd;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 32px;
+        }
+
+        .stat span {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+        .stat p {
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        .hero-visual {
+            flex: 1 1 400px;
+            background: radial-gradient(ellipse at 30% 40%, #1e293b, transparent);
+            border-radius: 40px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .code-block {
+            background: #0f1119;
+            border-radius: 24px;
+            padding: 20px;
+            font-family: 'Menlo', monospace;
+            text-align: left;
+            border: 1px solid #2d3a5e;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+        }
+
+        .code-block pre {
+            color: #b9e6ff;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        /* секции общие */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #9aa9c1;
+            max-width: 680px;
+            margin: 0 auto 56px auto;
+        }
+
+        /* карточки услуг */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: #121520;
+            border-radius: 32px;
+            padding: 32px 28px;
+            flex: 1 1 280px;
+            transition: all 0.25s ease;
+            border: 1px solid #20273d;
+            backdrop-filter: blur(2px);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 30px -15px #0f172a;
+        }
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 24px;
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 14px;
+        }
+        .service-card p {
+            color: #b4c0da;
+        }
+
+        /* процесс работы */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .step {
+            flex: 1;
+            min-width: 180px;
+            background: #0f121b;
+            padding: 28px 16px;
+            border-radius: 28px;
+            text-align: center;
+            border-bottom: 3px solid #2d6a4f;
+        }
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #1e2a44;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin: 0 auto 20px;
+            color: #60a5fa;
+        }
+
+        /* отзывы */
+        .testimonials {
+            background: #0b0e16;
+            border-radius: 64px;
+            margin: 40px 0;
+        }
+        .testi-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .testi-card {
+            background: #131826;
+            border-radius: 28px;
+            padding: 28px;
+            max-width: 340px;
+        }
+        .testi-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #ccd6f6;
+        }
+        .testi-author {
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(125deg, #0f172a, #0a0f1c);
+            border-radius: 64px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 30px 0 50px;
+            border: 1px solid #2d3e6e;
+        }
+
+        .footer {
+            padding: 40px 0 30px;
+            border-top: 1px solid #1e2a3a;
+            text-align: center;
+            color: #7f8ea3;
+        }
+
+        @media (max-width: 780px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .nav-links {
+                gap: 18px;
+                margin-top: 12px;
+            }
+            .nav {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+        .highlight {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <div class="logo">AutoTest<span style="color:#3b82f6;">Pro</span></div>
+                <div class="nav-links">
+                    <a href="#services">Услуги</a>
+                    <a href="#process">Процесс</a>
+                    <a href="#cases">Отзывы</a>
+                    <a href="#contact" class="btn-outline" style="padding: 1px 24px;">Связаться</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">⚡ Автоматизация QA 2.0</div>
+                    <h1>Ускорь релизы <br>с <span class="highlight">надёжными</span> автотестами</h1>
+                    <p>Реклама автотестов — мы предоставляем полный цикл автоматизации: от фреймворков до CI/CD интеграции. Стабильность, скорость и прозрачность вашего продукта.</p>
+                    <div class="hero-stats">
+                        <div class="stat"><span>99.9%</span><p>стабильность</p></div>
+                        <div class="stat"><span>3x</span><p>быстрее регресс</p></div>
+                        <div class="stat"><span>24/7</span><p>мониторинг</p></div>
+                    </div>
+                    <div style="margin-top: 38px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <a href="#contact" class="btn btn-primary"> Заказать аудит</a>
+                        <a href="#services" class="btn-outline" style="padding:12px 28px;">Узнать подробнее →</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="code-block">
+                        <pre style="margin:0;">
+<span style="color:#6ee7b7;">describe</span>(<span style="color:#facc15;">'Реклама автотестов'</span>, () => {
+  it(<span style="color:#facc15;">'покрытие критического пути'</span>, () => {
+    cy.visit(<span style="color:#93c5fd;">'/dashboard'</span>)
+    cy.get(<span style="color:#93c5fd;">'[data-test=login]'</span>).click()
+    cy.url().should(<span style="color:#93c5fd;">'include'</span>, <span style="color:#93c5fd;">'/home'</span>)
+    <span style="color:#67e8f9;">// ✅ быстрая обратная связь</span>
+  })
+})
+                        </pre>
+                    </div>
+                    <p style="margin-top: 14px; font-size:0.85rem;"> Интеграция с Jenkins, GitHub Actions, Allure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги / что предлагаем -->
+        <section id="services">
+            <div class="container">
+                <div class="section-title">Что мы автоматизируем</div>
+                <div class="section-sub">Создаём надёжные сьюты тестов для веб, API, мобильных приложений. Реклама автотестов — это доверие к качеству.</div>
+                <div class="cards-grid">
+                    <div class="service-card">
+                        <div class="card-icon">🧪</div>
+                        <h3>UI / E2E тесты</h3>
+                        <p>Cypress, Playwright, Selenium. Сквозная проверка пользовательских сценариев с отчётами и видео.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="card-icon">⚙️</div>
+                        <h3>API & Бэкенд</h3>
+                        <p>REST, GraphQL, gRPC. Автотесты контрактов, нагрузочные сценарии, Postman / Supertest.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="card-icon">📱</div>
+                        <h3>Мобильная автоматизация</h3>
+                        <p>Appium, XCUITest, Espresso. Стабильные тесты для iOS и Android.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="card-icon">🚀</div>
+                        <h3>CI/CD Pipeline</h3>
+                        <p>Встраивание автотестов в пайплайны, параллельный запуск, dashboard с метриками.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Процесс работы -->
+        <section id="process" style="background: linear-gradient(180deg, #0a0c12 0%, #0e111b 100%);">
+            <div class="container">
+                <div class="section-title">Как мы внедряем автотесты</div>
+                <div class="section-sub">Прозрачный процесс, ориентированный на ваш бизнес</div>
+                <div class="process-steps">
+                    <div class="step"><div class="step-number">1</div><h4>Аудит кода и критических flow</h4><p>Анализ рисков и точек роста</p></div>
+                    <div class="step"><div class="step-number">2</div><h4>Выбор фреймворка</h4><p>Под оптимальную архитектуру</p></div>
+                    <div class="step"><div class="step-number">3</div><h4>Разработка тестов</h4><p>Написание поддерживаемых сценариев</p></div>
+                    <div class="step"><div class="step-number">4</div><h4>Интеграция + отчёты</h4><p>CI/CD, Allure, уведомления в Slack/Telegram</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок статистики и цифр -->
+        <section style="padding: 40px 0;">
+            <div class="container">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: center; background: #10131f; border-radius: 60px; padding: 48px 20px;">
+                    <div><span style="font-size: 3rem; font-weight:800;">150+</span><p>успешных проектов</p></div>
+                    <div><span style="font-size: 3rem; font-weight:800;">98%</span><p>снижение багов в prod</p></div>
+                    <div><span style="font-size: 3rem; font-weight:800;">24/7</span><p>мониторинг автотестов</p></div>
+                    <div><span style="font-size: 3rem; font-weight:800;">50+</span><p>интеграций с CI</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы клиентов (реклама автотестов) -->
+        <section id="cases">
+            <div class="container">
+                <div class="section-title">Голоса клиентов</div>
+                <div class="section-sub">Реклама автотестов — лучшая реклама — это результат. Более 95% клиентов продлевают поддержку.</div>
+                <div class="testi-grid">
+                    <div class="testi-card">
+                        <div class="testi-text">“До внедрения автотестов регресс занимал 2 дня. Команда AutoTestPro сократила время до 30 минут. Выявили критические баги на ранних этапах. Лучшие инвестиции в качество!”</div>
+                        <div class="testi-author">— Анна К., TechLead FinTech</div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-text">“Гибкий подход, интеграция с нашим CI/CD за 2 недели. Отчёты Allure наглядно показывают покрытие. Рекомендую как профессионалов автоматизации.”</div>
+                        <div class="testi-author">— Дмитрий С., Product Owner</div>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-text">“Мобильное приложение стало стабильнее после внедрения автотестов. UI-тесты на iOS и Android работают как часы. Спасибо за скорость и экспертизу.”</div>
+                        <div class="testi-author">— Елена В., QA Manager</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма связи / CTA -->
+        <div class="container" id="contact">
+            <div class="cta-section">
+                <h2 style="font-size: 2rem; margin-bottom: 16px;">Готовы усилить ваше QA?</h2>
+                <p style="margin-bottom: 32px; max-width: 580px; margin-left: auto; margin-right: auto;">Оставьте заявку на бесплатную консультацию — мы подберём стратегию автоматизации под ваш стек.</p>
+                <form id="contactForm" style="max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+                        <input type="text" placeholder="Ваше имя" id="nameInput" style="flex:1; background:#1b1f2c; border:1px solid #2d3e5f; border-radius: 60px; padding: 14px 20px; color:white; outline: none;" required>
+                        <input type="email" placeholder="Email / Telegram" id="emailInput" style="flex:1; background:#1b1f2c; border:1px solid #2d3e5f; border-radius: 60px; padding: 14px 20px; color:white;" required>
+                    </div>
+                    <textarea rows="2" placeholder="Опишите проект или вопрос" id="msgInput" style="background:#1b1f2c; border:1px solid #2d3e5f; border-radius: 28px; padding: 14px 20px; color:white; resize: vertical;"></textarea>
+                    <button type="submit" class="btn btn-primary" style="justify-content: center; width: 100%;"> Отправить заявку</button>
+                    <p id="formFeedback" style="font-size:0.85rem; color:#90EE90; margin-top: 6px;"></p>
+                </form>
+                <p style="margin-top: 28px; font-size:0.85rem;">📞 или напишите: hello@autotestpro.ru • +7 (495) 123-45-67</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 AutoTestPro — Реклама автотестов и экспертная автоматизация QA. Все права защищены.</p>
+            <div style="display: flex; justify-content: center; gap: 28px; margin-top: 20px; flex-wrap: wrap;">
+                <a href="#" style="color:#7f8ea3; text-decoration: none;">Политика конфиденциальности</a>
+                <a href="#" style="color:#7f8ea3; text-decoration: none;">Документация</a>
+                <a href="#" style="color:#7f8ea3; text-decoration: none;">Telegram канал</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Простая имитация отправки формы + анимация для демонстрации
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+        if(form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('nameInput')?.value.trim();
+                const email = document.getElementById('emailInput')?.value.trim();
+                if(!name || !email) {
+                    feedback.style.color = '#f87171';
+                    feedback.innerText = '❌ Пожалуйста, укажите имя и email для связи.';
+                    setTimeout(() => { if(feedback) feedback.innerText = ''; }, 3000);
+                    return;
+                }
+                feedback.style.color = '#86efac';
+                feedback.innerText = '✅ Спасибо! Мы свяжемся с вами в ближайшее время.';
+                form.reset();
+                setTimeout(() => { if(feedback) feedback.innerText = ''; }, 4000);
+                // тут можно было бы отправить реальный запрос на сервер, но для лендинга визитки — демо-уведомление
+                console.log('Заявка от: ', name, email);
+            });
+        }
+
+        // Плавная навигация по якорям
+        document.querySelectorAll('.nav-links a, .btn-outline[href="#contact"], .btn-primary[href="#contact"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if(hash && hash.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(hash);
+                    if(target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+        // доп кнопка из hero-audit также ведет к контактам
+        const auditBtn = document.querySelector('.btn-primary[href="#contact"]');
+        if(auditBtn) {
+            auditBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        // плавный скролл для "Узнать подробнее"
+        const moreBtn = document.querySelector('.btn-outline[href="#services"]');
+        if(moreBtn) {
+            moreBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
